@@ -25,7 +25,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * fence (held mobs, a lead started from it, a fence-to-fence rope's end, the knot's rules), without a
  * fence standing up. It has no collision at all, so on a Valkyrien Skies ship's hull it snags nothing
  * and nobody trips on it; it only takes the one cell any block takes. Its knot sits on the horn
- * ({@code mixin.LeashKnotMixin}).
+ * ({@code mixin.LeashKnotMixin}), inside the cleat's own cell (see {@link #knotPosition}).
  */
 public class LeadCleatBlock extends FaceAttachedHorizontalDirectionalBlock {
     // the horn runs across the facing: along x for north/south, along z for east/west
@@ -79,19 +79,34 @@ public class LeadCleatBlock extends FaceAttachedHorizontalDirectionalBlock {
         return LeashRules.useFence(player, level, pos, hand);
     }
 
-    /** Half a lead knot's height (its entity is 0.5 tall): the knot's box is centred on the horn. */
-    private static final double KNOT_HALF_HEIGHT = 0.25;
-
     /**
      * Where the knot entity stands on the cleat {@code state} at {@code pos} (world or shipyard
-     * coordinates, as {@code pos}): its box centred on the horn. Also where a fence-to-fence rope pulls,
-     * as a fence's rope pulls at its knot's position. Null if {@code state} isn't a cleat.
+     * coordinates, as {@code pos}): its box (0.5 tall) rests on a floor cleat's horn, hangs under a
+     * ceiling cleat's, and sits level with a wall cleat's, flush with the wall. Always inside the cleat's
+     * own cell: a client works out which block a knot hangs on from the knot's position
+     * ({@code HangingEntity.setPos}), so a knot set 1/16 under a floor cleat (1.0.1 centred the box on
+     * the horn) was taken for a knot on the block below, drawn 10/16 lower, inside the floor. Also where
+     * a fence-to-fence rope pulls, as a fence's rope pulls at its knot's position. Null if {@code state}
+     * isn't a cleat.
      */
     @org.jetbrains.annotations.Nullable
     public static Vec3 knotPosition(BlockPos pos, BlockState state) {
-        Vec3 horn = hornCentre(state);
-        return horn == null ? null : new Vec3(pos.getX() + horn.x, pos.getY() + horn.y - KNOT_HALF_HEIGHT, pos.getZ() + horn.z);
+        if (!(state.getBlock() instanceof LeadCleatBlock)) return null;
+        // the knot's box is 6/16 wide: its centre 3/16 off the wall keeps it inside the cell, touching the wall
+        double x = 0.5, z = 0.5;
+        if (state.getValue(FACE) == AttachFace.WALL) {
+            switch (state.getValue(FACING)) {
+                case SOUTH -> z = 3.0 / 16.0;
+                case EAST -> x = 3.0 / 16.0;
+                case WEST -> x = 13.0 / 16.0;
+                default -> z = 13.0 / 16.0;
+            }
+        }
+        return new Vec3(pos.getX() + x, pos.getY() + KNOT_Y, pos.getZ() + z);
     }
+
+    /** The knot's box bottom over the cleat's cell: on a floor horn's top (4/16), under a ceiling horn (12/16 - 0.5). */
+    private static final double KNOT_Y = 4.0 / 16.0;
 
     /**
      * Where a lead's knot sits on the cleat (block-local, the middle of the horn), or null if

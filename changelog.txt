@@ -3,6 +3,11 @@ All notable changes to Unleashed Lead are documented in this file.
 The format is based on Keep a Changelog (https://keepachangelog.com/en/1.0.0/),
 and this project adheres to Semantic Versioning (https://semver.org/spec/v2.0.0.html).
 
+## [1.0.2] - 2026-12-05
+
+### Fixed
+- A lead tied to a lead cleat on the floor no longer shows its knot under the cleat, sunk into the ground (on a ship as on the ground). The knot entity stood 1/16 of a block under the cleat (its box centred on the horn), and a client works out which block a knot hangs on from the knot's position, so every client took it for a knot on the block below and drew it there, 10/16 lower than the server had it; the rope ran down into the floor to meet it. The knot now rests on a floor cleat's horn, hangs under a ceiling cleat's and sits level with a wall cleat's, flush with the wall, always inside the cleat's own block (`LeadCleatBlock.knotPosition`). Pack harness `lead_cleat`: the client's knot stands where the server's does, on the ground and on a ship.
+
 ## [1.0.1] - 2026-11-17
 
 ### Fixed

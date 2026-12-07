@@ -20,7 +20,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
  * A lead's knot on a lead cleat: it holds there as on a fence ({@code survives}), and it sits on the
- * cleat's horn rather than halfway up a fence post that isn't there.
+ * cleat's horn rather than halfway up a fence post that isn't there ({@code LeadCleatBlock.knotPosition}:
+ * inside the cleat's cell, so a client reading the knot's block from its position finds the cleat).
  */
 @Mixin(LeashFenceKnotEntity.class)
 public abstract class LeashKnotMixin extends HangingEntity {
@@ -40,7 +41,7 @@ public abstract class LeashKnotMixin extends HangingEntity {
         if (level == null || pos == null || !level.isLoaded(pos)) return;
         Vec3 at = LeadCleatBlock.knotPosition(pos, level.getBlockState(pos));
         if (at == null) return;
-        // the knot's box is centred on the horn
+        // the knot's box rests on the horn (floor), hangs under it (ceiling) or sits level with it (wall)
         double halfWidth = getType().getWidth() / 2.0, height = getType().getHeight();
         double x = at.x, y = at.y, z = at.z;
         setPosRaw(x, y, z);

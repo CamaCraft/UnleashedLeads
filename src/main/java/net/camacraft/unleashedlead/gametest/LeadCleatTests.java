@@ -143,6 +143,11 @@ public class LeadCleatTests {
                     case WALL -> -Vec3.atLowerCornerOf(facing.getNormal()).dot(horn.subtract(0.5, 0.5, 0.5));
                 };
                 helper.assertTrue(toward > 0.2, "the horn of (" + face + ", " + facing + ") isn't on its face: " + horn);
+                // the knot's whole box (6/16 wide, 0.5 tall) stays inside the cell: a client finds the knot's block from its position
+                Vec3 knot = LeadCleatBlock.knotPosition(BlockPos.ZERO, state);
+                helper.assertTrue(knot != null && knot.x - 3.0 / 16.0 >= 0 && knot.x + 3.0 / 16.0 <= 1 && knot.y >= 0 && knot.y + 0.5 <= 1
+                                && knot.z - 3.0 / 16.0 >= 0 && knot.z + 3.0 / 16.0 <= 1,
+                        "the knot's box on (" + face + ", " + facing + ") leaves its cell: " + knot);
             }
         }
         helper.succeed();
