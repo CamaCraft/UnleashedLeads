@@ -13,7 +13,8 @@ and this project adheres to Semantic Versioning (https://semver.org/spec/v2.0.0.
 ### Fixed
 - Vanilla Backport 1.2 moved its happy ghast to `common.level.entities.mob.animal.happy_ghast`, so the ghast's lead tier (`VbHappyGhastLeadTierMixin`) and its facing fixes (`compat.VanillaBackport.isHappyGhast`) stood down without an error. Both name the 1.1 and the 1.2 class now.
 
-## [Unreleased]
+The changes below were made after 1.0.0's release, while the version still read 1.0.0; 1.0.1 is the first version
+number that carries them.
 
 ### Changed
 - Only tamed animals walk along (2026-10-13; untamed animals should still be hard to wrangle). A pet, a tamed horse, donkey, mule, llama or camel, or anything in the new server config list `physics.ledByNature` (allay, camel, Vanilla Backport's happy ghast) keeps its holder's pace (`ledHurry`) and weighs `ledWeight` (0.3) on the lead. An untamed animal walks at vanilla's pace, is dragged on a taut lead and weighs `untamedLedWeight` (1: all of it), so wrangling a cow on a plain lead is real effort again; every tier still divides that by its strength squared (a cow: 650 kg plain, 289 iron, 104 diamond, 41 netherite). An untamed animal towed by a vehicle runs along rather than be dragged (`untamedTowedHurry` 2.0), but still weighs its whole weight on the car on a plain lead.

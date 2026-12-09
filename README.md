@@ -32,7 +32,7 @@ At the smithing table with the template slot empty: lead + iron ingot = **Iron L
 
 ### The lead cleat
 
-`unleashedlead:lead_cleat`: a small iron cleat (four iron nuggets and a string make two) placed on any face of a block like a button. Leads and fence-to-fence ropes tie to it as to a fence; it has no collision and weighs 1 kg on a ship, so it is the clean way to rig ropes on a hull. Breaking it or its block drops its leads.
+`unleashedlead:lead_cleat`: a small iron cleat (four iron nuggets and a string make two) placed on any face of a block like a button. Leads and fence-to-fence ropes tie to it as to a fence, the knot resting on a floor cleat's horn, under a ceiling cleat's and flush with the wall at a wall cleat's; it has no collision and weighs 1 kg on a ship, so it is the clean way to rig ropes on a hull. Breaking it or its block drops its leads.
 
 ### Fence-to-fence ropes and mooring (`[tethers]`)
 

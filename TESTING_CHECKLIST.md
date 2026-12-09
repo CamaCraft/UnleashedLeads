@@ -73,6 +73,7 @@ Tick each box as you go. Next to anything that looks wrong, write what you saw a
 ## Leads by mass and the lead cleat `[NEW]`
 - [ ] Craft lead cleats (four iron nuggets around a string: two). Place one on a floor, a wall and a ceiling: a small iron horn, on the face you clicked. Walk through it: no collision.
 - [ ] Hold a pig on a lead and use a cleat: the pig is tied, the knot sits on the cleat's horn. Leave it a minute: still tied. Break the cleat: the knot goes and the lead drops.
+- [ ] Tie leads to a floor, a wall and a ceiling cleat, on the ground and on a ship, and look from a second client: the knot rests on a floor cleat's horn, hangs under a ceiling cleat's and sits flush with the wall at a wall cleat's; never in the block under a floor cleat with the rope running into the ground (1.0.2).
 - [ ] With a lead in hand, use a cleat, then a fence (or another cleat): a fence-to-fence rope runs from the cleat's horn.
 - [ ] Build a 3x3 plank raft on water with a cleat on its deck edge. Tie a car (or a horse) to the cleat and drive (ride) away along the shore: the raft is towed after you, and the car is slower than usual.
 - [ ] Tie a pig to the cleat of a big ship: the pig is held as by a fence. Tie it to the cleat of a one-block raft and pull the pig away with your own lead: the raft is pulled too.
@@ -211,6 +212,7 @@ Tick each box as you go. Next to anything that looks wrong, write what you saw a
 - [ ] Untie, shear or snap an upgraded lead, break its fence, or take down its knot: the lead that drops is the upgraded one, never a plain lead.
 - [ ] Throw a Netherite Lead into lava: it floats, like netherite gear.
 - [ ] A happy ghast (Vanilla Backport) and a boat on a diamond lead hold further than on a plain one.
+- [ ] With Vanilla Backport 1.2 as well as 1.1: the happy ghast on a diamond lead holds further than on a plain one, and a second client sees it facing the same way as the rider does, the boat under it straight (1.0.1).
 
 ## 12. Led animals and the pause (2026-10-13)
 - [ ] Drive a car with a cow on a lead until the rope is taut, press Esc (or tab out) and wait half a minute, then go on: the car stays put or rolls on gently, it is never flung.
