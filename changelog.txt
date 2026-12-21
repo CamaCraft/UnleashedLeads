@@ -3,6 +3,11 @@ All notable changes to Unleashed Lead are documented in this file.
 The format is based on Keep a Changelog (https://keepachangelog.com/en/1.0.0/),
 and this project adheres to Semantic Versioning (https://semver.org/spec/v2.0.0.html).
 
+## [1.0.3] - 2026-12-12
+
+### Fixed
+- A server no longer hangs until its watchdog stops it when a lead knot is made inside a chunk that is still loading. A knot looks at the block it hangs on to sit on a lead cleat's horn, and it asked the world for that block whenever the world said the place was loaded; the world also says so of a chunk that is on its way, and the question then waits for that chunk on the server thread. Dimensional Doors places a pocket's schematic, with its entities, from the callback of the chunk's own load, so a knot in a pocket waited for the chunk that was waiting for the knot (a 60 second tick, then the crash). The knot now reads its block only from a chunk that is already there and, where it is not, looks once more on the next tick.
+
 ## [1.0.2] - 2026-12-05
 
 ### Fixed
