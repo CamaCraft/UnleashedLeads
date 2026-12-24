@@ -3,6 +3,11 @@ All notable changes to Unleashed Lead are documented in this file.
 The format is based on Keep a Changelog (https://keepachangelog.com/en/1.0.0/),
 and this project adheres to Semantic Versioning (https://semver.org/spec/v2.0.0.html).
 
+## [1.0.4] - 2026-12-23
+
+### Fixed
+- Leads take the colour of the light they hang in with Colorful Lighting. The rope read how bright the block and the sky light are and packed that into vanilla's format itself, which the mod's shader reads as a colour of its own making: a lead by a red or a blue lamp was lit wrongly. It asks the game for the light of each point of the rope, as a lead of vanilla's does, and shades a rope's sides and ends by each colour of it.
+
 ## [1.0.3] - 2026-12-12
 
 ### Fixed

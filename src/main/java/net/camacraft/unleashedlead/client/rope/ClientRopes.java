@@ -19,13 +19,12 @@ import net.camacraft.unleashedlead.rope.RopeScale;
 import net.camacraft.unleashedlead.rope.RopeSolver;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
@@ -390,7 +389,8 @@ public final class ClientRopes {
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         for (int i = 0; i < n; i++) {
             pos.set(points[i * 3], points[i * 3 + 1], points[i * 3 + 2]);
-            out[i] = LightTexture.pack(level.getBrightness(LightLayer.BLOCK, pos), level.getBrightness(LightLayer.SKY, pos));
+            // the game's own lookup, not the two light layers: Colorful Lighting answers it with the light's colour
+            out[i] = LevelRenderer.getLightColor(level, pos);
         }
     }
 

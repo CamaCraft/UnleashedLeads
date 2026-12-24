@@ -128,9 +128,22 @@ final class RopeMesh {
                 + (-p0 + 3.0 * p1 - 3.0 * p2 + p3) * t3);
     }
 
-    private static int blendLight(int a, int b, double t) {
+    /**
+     * The light between two points. Colorful Lighting's coloured light comes in the same int laid out differently (red in
+     * the low byte, then green, 4 bits of sky, blue, the top 4 bits set): blended channel by channel, or the colour is lost.
+     */
+    static int blendLight(int a, int b, double t) {
+        if ((a >>> 28) == 15 && (b >>> 28) == 15) {
+            return mix(a & 0xFF, b & 0xFF, t) | mix(a >>> 8 & 0xFF, b >>> 8 & 0xFF, t) << 8
+                    | mix(a >>> 16 & 0xF, b >>> 16 & 0xF, t) << 16 | mix(a >>> 20 & 0xFF, b >>> 20 & 0xFF, t) << 20 | 0xF0000000;
+        }
+        if ((a >>> 28) == 15 || (b >>> 28) == 15) return t < 0.5 ? a : b;
         int block = (int) Math.round(LightTexture.block(a) + (LightTexture.block(b) - LightTexture.block(a)) * t);
         int sky = (int) Math.round(LightTexture.sky(a) + (LightTexture.sky(b) - LightTexture.sky(a)) * t);
         return LightTexture.pack(block, sky);
+    }
+
+    private static int mix(int a, int b, double t) {
+        return (int) Math.round(a + (b - a) * t);
     }
 }
