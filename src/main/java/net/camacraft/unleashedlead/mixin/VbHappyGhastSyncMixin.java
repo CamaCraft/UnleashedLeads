@@ -16,14 +16,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
  * Keeps Vanilla Backport's happy ghast facing the same way on clients as on the server, so the boat it carries isn't
- * drawn crooked against it (the owner, 2026-10-03).
+ * drawn crooked against it.
  *
  * <p>Why it drifted: the server sends a mob's turn once (a {@code PosRot} or {@code Rot} packet) and then only its
  * moves ({@code Pos}), and 1.20.1's client hands every move packet to {@code lerpTo} with the facing the mob has
  * right now. A {@code Pos} handled in the same client tick as the turn (two server ticks of packets after any lag
  * spike, or right after the ghast appears while chunks load) replaced the turn before it was drawn at all. The server
- * counts the turn as sent, so the client kept the old facing until the ghast turned again: in the pack harness 43 ticks
- * at 70 degrees off, 80 at 84 degrees. 1.21.6 does the same, and Vanilla Backport copies its sync faithfully.
+ * counts the turn as sent, so the client keeps the old facing until the ghast turns again, sometimes seconds at 70
+ * degrees or more off. 1.21.6 does the same, and Vanilla Backport copies its sync faithfully.
  * <ul>
  *   <li>Client ({@code ghastKeepTurns}): a packet that only moves the ghast keeps the turn still being drawn, and one
  *   that only turns it keeps the move still being drawn (each passes the other part as the entity has it now).</li>

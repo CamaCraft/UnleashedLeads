@@ -325,10 +325,10 @@ public final class LeashPhysics {
      * a boat, a mob without AI, a sitting pet, a mob in the air, one that doesn't follow leads). A mob that walks after
      * its holder, on the ground or swimming, counts {@code ledWeight} (0.3) when it is tamed or led by nature
      * ({@link LeashTicker#ledByNature}: it is led, not dragged, and walks along at its holder's pace) and
-     * {@code untamedLedWeight} (1) when it isn't (the owner, 2026-10-13: "Untamed animals should still be difficult to
-     * wrangle"). An upgraded lead wrangles easier: the share is divided by the lead's strength squared (iron 1.5: by
-     * 2.25, diamond 2.5: by 6.25, netherite 4: by 16). With every mob at full weight a player leading a cow on a plain
-     * lead takes 90% of the pull and walks at 2.2 m/s, sprints at 0.6.
+     * {@code untamedLedWeight} (1) when it isn't, so untamed animals are difficult to wrangle. An upgraded lead
+     * wrangles easier: the share is divided by the lead's strength squared (iron 1.5: by 2.25, diamond 2.5: by 6.25,
+     * netherite 4: by 16). With every mob at full weight a player leading a cow on a plain lead takes 90% of the pull
+     * and walks at 2.2 m/s, sprints at 0.6.
      */
     public static double wrangle(Entity entity) {
         if (!LeashTicker.walksAfterLead(entity)) return 1.0;
@@ -392,8 +392,7 @@ public final class LeashPhysics {
      * its mass: it is moved by its share on the rider's client ({@link #clientHolderTick}).
      */
     static double massFor(Entity e) {
-        // a creative or spectating player is never pulled by what they lead: it just follows (the owner, 2026-10-13: "When
-        // I am in creative mode, an animal should not be able to pull me with the lead, especially when in fly mode")
+        // a creative or spectating player is never pulled by what they lead, including in fly mode: it just follows
         if (e instanceof Player p && (p.isCreative() || p.isSpectator()) && UlConfig.on(UlConfig.CREATIVE_HOLDERS_HOLD)) {
             return Double.POSITIVE_INFINITY;
         }
@@ -482,7 +481,7 @@ public final class LeashPhysics {
 
     private static final Map<Entity, Shares> LAST = new MapMaker().weakKeys().makeMap();
 
-    /** The last pull by mass on the lead of {@code entity}, or null (tests and the harness). */
+    /** The last pull by mass on the lead of {@code entity}, or null (for tests). */
     @Nullable
     public static Shares lastShares(Entity entity) {
         return LAST.get(entity);
@@ -508,8 +507,8 @@ public final class LeashPhysics {
     /**
      * Lets a client-side pull act at most once per tick of the entity it moves. The client's tick event fires 20 times a
      * second even while the game is paused or the level isn't ticking, but nothing moves then: a velocity change given
-     * each of those ticks piled up on the entity, so a car towing a cow on a taut lead, paused for a minute, was flung
-     * hundreds of blocks when the game went on (2026-10-12). An entity's {@code tickCount} only advances when its level
+     * each of those ticks would pile up on the entity, so a car towing a cow on a taut lead, paused for a minute, would be
+     * flung hundreds of blocks when the game went on. An entity's {@code tickCount} only advances when its level
      * ticks it, so a pull keyed to it happens once per real step, never while frozen.
      */
     public static final class OncePerTick {
@@ -598,8 +597,8 @@ public final class LeashPhysics {
      */
     private static void faceHolder(Entity entity, Vec3 a, Vec3 h, double reach) {
         if (entity.getControllingPassenger() instanceof Player) return;
-        // Any mob on a taut lead, on the ground too: one towed faster than it walks slid along sideways or backwards
-        // behind a car (2026-10-12), since only its own walking (which a taut lead stopped under Vanilla Backport) turned it.
+        // Any mob on a taut lead, on the ground too: one towed faster than it walks would slide along sideways or backwards
+        // behind a car, since only its own walking (which a taut lead stops under Vanilla Backport) turns it.
         boolean dragged = entity instanceof Boat || entity instanceof Mob;
         if (!dragged) return;
         double dx = h.x - a.x, dz = h.z - a.z;

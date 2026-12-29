@@ -99,7 +99,7 @@ public final class LeashTicker {
      * Whether {@code entity} is led by nature: a tamed pet ({@code TamableAnimal}), a tamed horse, donkey, mule, llama or
      * camel, or anything in {@code physics.ledByNature} (an allay, a camel, Vanilla Backport's happy ghast). Such a mob
      * keeps its holder's pace and puts {@code ledWeight} of its weight on the lead; an untamed one walks at vanilla's pace
-     * and weighs {@code untamedLedWeight} (the owner, 2026-10-13: "Only tamed animals on a lead should walk with the player").
+     * and weighs {@code untamedLedWeight}.
      */
     public static boolean ledByNature(Entity entity) {
         if (entity instanceof TamableAnimal pet && pet.isTame()) return true;

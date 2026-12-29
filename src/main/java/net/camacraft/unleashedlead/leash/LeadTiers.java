@@ -156,7 +156,7 @@ public final class LeadTiers {
         return KEEPING.get()[0] > 0;
     }
 
-    /** The tier of the lead on {@code entity}, or null when it has no lead (for the tests and the harness). */
+    /** The tier of the lead on {@code entity}, or null when it has no lead (for tests). */
     @Nullable
     public static LeadTier ofLeashed(Entity entity) {
         return Leashes.holder(entity) == null ? null : of(entity);

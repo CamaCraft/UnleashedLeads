@@ -83,8 +83,8 @@ public class PehkuiLeashTests {
     // ------------------------------------------------------------------ the reported bug
 
     /**
-     * The user's report: a pig 16 times smaller, led by a player walking away, lost its lead.
-     * It now stays leashed, is dragged the whole way, and ends up near the player.
+     * A pig 16 times smaller, led by a player walking away, keeps its lead: it stays leashed, is dragged the whole way,
+     * and ends up near the player.
      */
     @GameTest(template = PLATFORM, timeoutTicks = 200)
     public static void tinyPigFollowsAWalkingPlayer(GameTestHelper helper) {

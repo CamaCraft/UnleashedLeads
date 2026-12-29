@@ -24,13 +24,10 @@ import static net.camacraft.unleashedlead.gametest.TestUtil.PLATFORM;
 import static net.camacraft.unleashedlead.gametest.TestUtil.fmt;
 
 /**
- * Led animals (the owner, 2026-10-12: "grabbing an animal with a lead and trying to pull is very difficult ... the higher
- * tier leads should make it easier to wrangle ... a tamed horse on a lead should automatically walk with the player";
- * 2026-10-13: "Only tamed animals on a lead should walk with the player. Untamed animals should still be difficult to
- * wrangle"): a tamed mob walking after its holder keeps its holder's pace (server config {@code physics.ledHurry}) and,
- * on a taut lead by mass, puts only {@code physics.ledWeight} of its weight against it, an untamed one
+ * Led animals: a tamed mob walking after its holder keeps its holder's pace (server config {@code physics.ledHurry})
+ * and, on a taut lead by mass, puts only {@code physics.ledWeight} of its weight against it, an untamed one
  * {@code untamedLedWeight} (all of it), both divided by the lead's strength squared; a creative holder takes none. And the
- * client's pulls act once per tick of what they move ({@code LeashPhysics.OncePerTick}: a paused game piled them up).
+ * client's pulls act once per tick of what they move ({@code LeashPhysics.OncePerTick}: a paused game would pile them up).
  * The holder is a fake player moved every tick: walking 0.216 blocks a tick (4.3 m/s), sprinting 0.28 (5.6 m/s).
  */
 @GameTestHolder(UnleashedLead.MOD_ID)

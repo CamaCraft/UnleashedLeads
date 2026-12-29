@@ -26,7 +26,7 @@ public final class UnleashedLeadClient {
         ClientRopes.tick();
         KnotMasses.clientTick();
         net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
-        // Paused, nothing moves while this event still fires: pulls given then piled up and flung the car (2026-10-12).
+        // Paused, nothing moves while this event still fires: pulls given then would pile up and fling the car.
         // Both also act at most once per tick of what they move (LeashPhysics.OncePerTick), whatever stops the level.
         if (mc.isPaused()) return;
         VehicleLeashes.clientTick(mc.player);

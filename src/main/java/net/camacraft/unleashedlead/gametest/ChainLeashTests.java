@@ -32,10 +32,9 @@ import static net.camacraft.unleashedlead.gametest.TestUtil.PLATFORM;
 import static net.camacraft.unleashedlead.gametest.TestUtil.fmt;
 
 /**
- * Chains of mobs pull both ways (mobChains, the owner's report of 2026-10-01: two mobs tied
- * together could be dragged by one of them only; dragging the other snapped the lead). A mob is
- * "grabbed" here as Physgun Unbound grabs one: a MOTION claim by another mod, and its position set
- * every tick. Paces: walking 0.216 blocks a tick (4.3 m/s), sprinting 0.28 (5.6 m/s).
+ * Chains of mobs pull both ways (mobChains): two mobs tied together can be dragged by either one without the lead
+ * snapping. A mob is "grabbed" here as Physgun Unbound grabs one: a MOTION claim by another mod, and its position
+ * set every tick. Paces: walking 0.216 blocks a tick (4.3 m/s), sprinting 0.28 (5.6 m/s).
  */
 @GameTestHolder(UnleashedLead.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -60,7 +59,7 @@ public class ChainLeashTests {
         drag(helper, player, new Vec3(7.5, FLOOR, 12.5), WALK, 14.0, List.of(top, bottom), List.of(player, top));
     }
 
-    /** The owner's case: the mob tied to the other is the one dragged away; its holder follows instead of snapping the lead. */
+    /** The mob tied to the other is the one dragged away; its holder follows instead of snapping the lead. */
     @GameTest(template = PLATFORM, timeoutTicks = 200, batch = BATCH)
     public static void chainFollowsItsGrabbedBottom(GameTestHelper helper) {
         Pig top = TestUtil.idle(helper, EntityType.PIG, new Vec3(5.5, FLOOR, 12.5));

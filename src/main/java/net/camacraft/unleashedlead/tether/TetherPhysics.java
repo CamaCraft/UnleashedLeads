@@ -36,9 +36,8 @@ import java.util.concurrent.atomic.AtomicLong;
  *   spring stable at VS's 60 Hz step however light the ship.</li>
  *   <li>Sway: while taut, the sideways motion of one knot against the other is damped too, at
  *   {@code tethers.swayDamping} per second of the mass that motion meets at the knots, equal and
- *   opposite on the two ends. The spring and its damper act only along the rope, so before this a
- *   chain of ships hung from a frozen one swung and snatched at each other for good (the owner:
- *   "they all start moving sporadically and the movement of the lead never settle"); air drag on
+ *   opposite on the two ends. The spring and its damper act only along the rope, so without this a
+ *   chain of ships hung from a frozen one swings and snatches at each other for good; air drag on
  *   a ship is far too weak to settle it.</li>
  * </ul>
  * When the tension passes the breaking strength the rope stops pulling at once and the server
